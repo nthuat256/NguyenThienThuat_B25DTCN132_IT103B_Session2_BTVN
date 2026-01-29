@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let username = prompt("Nhập tên người dùng:");
+        let role = prompt("Nhập vai trò (admin / student / guest):");
+        let balance = +prompt("Nhập số dư tài khoản thẻ:");
+        let cardStatus = prompt("Trạng thái thẻ thư viện (true nếu hoạt động):");
+        let overdueDays = +prompt("Số ngày quá hạn trả sách:");
+
+        username = username ? username.trim().toUpperCase() : "";
+        role = role ? role.toLowerCase().trim() : "";
+        cardStatus = cardStatus === "true";
+
+        console.log("--- HỆ THỐNG MƯỢN TRẢ ---");
+        console.log("Người dùng:", username || "KHÔNG XÁC ĐỊNH");
+
+        switch (role) {
+            case "admin":
+                console.log("Quyền hạn: Chào Admin, bạn có toàn quyền hệ thống");
+                break;
+            case "student":
+                console.log("Quyền hạn: Chào sinh viên, bạn có thể mượn sách");
+                break;
+            case "guest":
+                console.log("Quyền hạn: Chào khách, bạn chỉ có thể đọc tại chỗ");
+                break;
+            default:
+                console.log("Quyền hạn: Vai trò không hợp lệ!");
+        }
+
+        if (!username) {
+            console.log("Kết quả mượn: YÊU CẦU BỊ TỪ CHỐI");
+            console.log("Lý do: Tên người dùng không hợp lệ");
+        } else if (!(role === "student" || role === "admin")) {
+            console.log("Kết quả mượn: YÊU CẦU BỊ TỪ CHỐI");
+            console.log("Lý do: Vai trò không đủ quyền mượn sách");
+        } else if (balance <= 0) {
+            console.log("Kết quả mượn: YÊU CẦU BỊ TỪ CHỐI");
+            console.log("Lý do: Số dư tài khoản không đủ");
+        } else if (!cardStatus) {
+            console.log("Kết quả mượn: YÊU CẦU BỊ TỪ CHỐI");
+            console.log("Lý do: Thẻ thư viện đang bị khóa");
+        } else {
+            console.log("Kết quả mượn: ĐƯỢC PHÉP MƯỢN SÁCH");
+        }
+
+        if (overdueDays <= 0) {
+            console.log("Tình trạng trả sách: Cảm ơn bạn đã trả đúng hạn");
+            console.log("Tiền phạt: 0 VNĐ");
+        } else if (overdueDays <= 5) {
+            console.log(`Tình trạng trả sách: Quá hạn ${overdueDays} ngày`);
+            console.log("Tiền phạt:", overdueDays * 5000 + " VNĐ");
+        } else if (overdueDays <= 10) {
+            console.log(`Tình trạng trả sách: Quá hạn ${overdueDays} ngày`);
+            console.log("Tiền phạt:", overdueDays * 10000 + " VNĐ");
+        } else {
+            console.log(
+                `Tình trạng trả sách: Quá hạn ${overdueDays} ngày - TÀI KHOẢN BỊ KHÓA`
+            );
+            console.log("Tiền phạt: 200000 VNĐ");
+        }
+
+    </script>
+</body>
+
+</html>

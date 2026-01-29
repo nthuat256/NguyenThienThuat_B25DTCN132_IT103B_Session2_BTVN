@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let bookName = prompt("Nhập tên sách:");
+        let status = prompt("Nhập trạng thái sách (có sẵn / đã mượn):");
+        let publishYear = +prompt("Nhập năm xuất bản:");
+
+        status = status ? status.trim().toLowerCase() : "";
+
+        let currentYear = new Date().getFullYear();
+        let bookAge = currentYear - publishYear;
+
+        if (status === "có sẵn" && bookAge <= 5) {
+            console.log("Sách này mới và có sẵn để mượn");
+        } else if (status === "đã mượn" && bookAge <= 10) {
+            console.log("Sách này đã mượn nhưng khá mới, có thể mượn lại sau");
+        } else if (status === "đã mượn" && bookAge > 10) {
+            console.log("Sách này đã mượn và khá cũ");
+        } else if (status === "có sẵn" && bookAge > 5) {
+            console.log("Sách này có sẵn nhưng đã lâu năm");
+        }
+
+    </script>
+</body>
+
+</html>
